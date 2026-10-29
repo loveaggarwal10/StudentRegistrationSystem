@@ -87,7 +87,7 @@ public class CatalogueMain {
 
 	}
 
-	// Display CSV file contents directly in the terminal
+
 	private static void viewCSVFile() {
 
 		File file = new File("AvailableCourse.csv");

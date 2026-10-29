@@ -112,7 +112,7 @@ public class SummaryMain {
 		System.out.println("======================================");
 	}
 
-	// Codes of catalogue courses that list the given course as their prerequisite
+
 	private static String requiredFor(CourseCatalogue done) {
 
 		StringBuilder sb = new StringBuilder();

@@ -23,7 +23,7 @@ public class CourseCatalogue {
 		loadCoursesFromCSV();
 	}
 
-	// Constructor for creating a new course
+
 	public CourseCatalogue(String courseCode, String name, int credit,
 	                       String prerequisite, int seatCapacity) {
 
@@ -43,7 +43,7 @@ public class CourseCatalogue {
 			throw new IllegalArgumentException("Seat capacity must be greater than 0!");
 		}
 
-		// Prerequisite: blank or NONE means no prerequisite, otherwise it must exist
+
 		if (prerequisite.isEmpty() || prerequisite.equalsIgnoreCase("NONE")) {
 			this.prerequisite = "NONE";
 		} else {
@@ -64,7 +64,7 @@ public class CourseCatalogue {
 		saveCourseToCSV(this);
 	}
 
-	// Private constructor used when loading from CSV (no validation, no saving)
+
 	private CourseCatalogue(String courseCode, String name, int credit,
 	                        String prerequisite, int seatCapacity, boolean loading) {
 		this.courseCode = courseCode;
@@ -102,7 +102,7 @@ public class CourseCatalogue {
 
 				String[] data = line.split(",", -1);
 
-				// 5 columns = new format, 3 columns = old format from before this module
+
 				if (data.length != 3 && data.length != 5) {
 					continue;
 				}
@@ -155,7 +155,7 @@ public class CourseCatalogue {
 		}
 	}
 
-	// Find a course by its code (case-insensitive), or null if not found
+
 	public static CourseCatalogue findByCode(String code) {
 		if (code == null) {
 			return null;

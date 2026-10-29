@@ -11,19 +11,18 @@ public class Student {
 	private String department;
 	private int semester;
 
-	// Course codes this student has registered for (filled by the Registration module later)
-	private List<String> registeredCourses = new ArrayList<>();
+
+	 List<String> registeredCourses = new ArrayList<>();
 
 	private static final String FILE_NAME = "studentsmanagement.csv";
 	private static final List<Student> students = new ArrayList<>();
 
-	// Create the file and load existing students when the class is first used
+
 	static {
 		initializeFile();
 		loadStudentsFromCSV();
 	}
 
-	// Constructor for a NEW student (validates, adds to list, saves to CSV)
 	public Student(String studentId, String name, String department, int semester) {
 
 		validate(studentId, name, department, semester);
@@ -41,7 +40,6 @@ public class Student {
 		saveStudentToCSV(this);
 	}
 
-	// Private constructor used only when loading from CSV
 	private Student(String studentId, String name, String department,
 	                int semester, boolean loading) {
 		this.studentId = studentId;
@@ -50,7 +48,7 @@ public class Student {
 		this.semester = semester;
 	}
 
-	// ---------- Validation ----------
+
 	private static void validate(String id, String name, String dept, int sem) {
 
 		if (id == null || id.trim().isEmpty() || name == null || name.trim().isEmpty()
@@ -68,7 +66,7 @@ public class Student {
 		}
 	}
 
-	// ---------- File handling ----------
+
 	private static void initializeFile() {
 		File file = new File(FILE_NAME);
 		try {
@@ -132,7 +130,7 @@ public class Student {
 		}
 	}
 
-	// ---------- Lookup ----------
+
 	public static Student findById(String id) {
 		for (Student s : students) {
 			if (s.studentId.equalsIgnoreCase(id.trim())) {
@@ -145,8 +143,6 @@ public class Student {
 	public static List<Student> getAllStudents() {
 		return students;
 	}
-
-	// ---------- Getters ----------
 	public String getStudentId() { return studentId; }
 	public String getName() { return name; }
 	public String getDepartment() { return department; }

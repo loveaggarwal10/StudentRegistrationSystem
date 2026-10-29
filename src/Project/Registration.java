@@ -15,7 +15,7 @@ public class Registration {
 
 	private static final List<Registration> registrations = new ArrayList<>();
 
-	// studentId (upper case) -> set of completed course codes (upper case)
+
 	private static final Map<String, Set<String>> completed = new HashMap<>();
 
 	static {
@@ -30,18 +30,18 @@ public class Registration {
 		this.courseCode = courseCode;
 	}
 
-	// ================= REGISTER (all six checks) =================
+
 	public static void register(String studentId, String courseCode)
 			throws RegistrationException {
 
-		// 1. Student validity
+
 		Student student = Student.findById(studentId);
 		if (student == null) {
 			throw new RegistrationException(
 					"Registration rejected: student '" + studentId + "' does not exist.");
 		}
 
-		// 2. Course validity
+
 		CourseCatalogue course = CourseCatalogue.findByCode(courseCode);
 		if (course == null) {
 			throw new RegistrationException(
@@ -51,14 +51,14 @@ public class Registration {
 		String sid = student.getStudentId();
 		String code = course.getCourseCode();
 
-		// 3. Duplicate registration
+
 		if (isRegistered(sid, code)) {
 			throw new RegistrationException(
 					"Registration rejected: " + student.getName()
 							+ " is already registered for " + code + ".");
 		}
 
-		// 4. Prerequisite completion
+
 		String prereq = course.getPrerequisite();
 		if (!prereq.equalsIgnoreCase("NONE") && !hasCompleted(sid, prereq)) {
 			throw new RegistrationException(
@@ -66,7 +66,7 @@ public class Registration {
 							+ " has not been completed (required for " + code + ").");
 		}
 
-		// 5. Credit limit
+
 		int currentCredits = getTotalCredits(sid);
 		if (currentCredits + course.getCredit() > MAX_CREDITS) {
 			throw new RegistrationException(
@@ -75,7 +75,7 @@ public class Registration {
 							+ ", maximum allowed = " + MAX_CREDITS + ".");
 		}
 
-		// 6. Course capacity
+
 		int taken = countRegistered(code);
 		if (taken >= course.getSeatCapacity()) {
 			throw new RegistrationException(
@@ -83,7 +83,7 @@ public class Registration {
 							+ taken + "/" + course.getSeatCapacity() + " seats taken).");
 		}
 
-		// All checks passed
+
 		Registration r = new Registration(sid, code);
 		registrations.add(r);
 
@@ -95,8 +95,8 @@ public class Registration {
 		}
 	}
 
-	// ================= COMPLETED COURSES =================
-	// Temporary way to record completed courses until the grades module exists.
+
+
 	public static void markCompleted(String studentId, String courseCode)
 			throws RegistrationException {
 
@@ -125,7 +125,7 @@ public class Registration {
 		}
 	}
 
-	// ================= QUERIES =================
+
 	public static List<CourseCatalogue> getCompletedCourses(String studentId) {
 		List<CourseCatalogue> result = new ArrayList<>();
 		Set<String> set = completed.get(studentId.toUpperCase());
@@ -186,7 +186,7 @@ public class Registration {
 		return total;
 	}
 
-	// ================= FILE HANDLING =================
+
 	private static void initializeFile(String fileName) {
 		File file = new File(fileName);
 		try {
