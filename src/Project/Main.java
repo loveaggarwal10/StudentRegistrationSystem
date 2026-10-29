@@ -34,7 +34,7 @@ public class Main {
 						System.out.println("Exiting program...");
 						break;
 
-					efault:
+					default:
 						System.out.println("Invalid Selection");
 						break;
 
