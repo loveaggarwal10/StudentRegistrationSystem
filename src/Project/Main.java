@@ -24,19 +24,19 @@ public class Main {
 					case 2:
 						CatalogueMain.run(sc);
 						break;
-						case 3:
+					case 3:
 						RegistrationMain.run(sc);
-							break;
-							case 4:
-								SummaryMain.run(sc);
-								break;
-								case 0:
-									System.out.println("Exiting program...");
-									break;
+						break;
+					case 4:
+						SummaryMain.run(sc);
+						break;
+					case 0:
+						System.out.println("Exiting program...");
+						break;
 
-								default:
-									System.out.println("Invalid Selection");
-									break;
+					efault:
+						System.out.println("Invalid Selection");
+						break;
 
 			}
 
